@@ -13,7 +13,7 @@ portfolio-site/
     ├── index.html
     ├── 404.html
     ├── _headers           (security headers for Netlify and Cloudflare Pages)
-    ├── favicon.svg · site.webmanifest · robots.txt
+    ├── favicon.svg · favicon.ico · apple-touch-icon.png · site.webmanifest · robots.txt
     └── assets/
         ├── css/style.css
         ├── js/theme-init.js · js/main.js

@@ -20,7 +20,9 @@
   <meta property="og:image:alt" content="Richard Canina Miranda, Computer Science, MDC Honors College. Director of Industry Relations at INIT and SharkByte 2026 organizer.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://richardcanina.netlify.app/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,8 +141,9 @@
         <div class="project-grid">
           <!-- Energiae -->
           <article class="project-card featured reveal tilt">
-            <div class="project-media">
-              <img src="assets/img/energiae.jpg" width="1400" height="894" alt="Energiae home page asking &quot;What does your screen time cost the grid?&quot; with a button to find your digital footprint" loading="lazy">
+            <div class="project-media media-swap">
+              <img class="media-desktop" src="assets/img/energiae-desktop.jpg" width="1600" height="1000" alt="Energiae home page on a desktop screen, asking &quot;What does your screen time cost the grid?&quot; with a button to find your digital footprint" loading="lazy">
+              <img class="media-mobile" src="assets/img/energiae-mobile.jpg" width="780" height="1688" alt="The same Energiae home page on a phone" loading="lazy">
             </div>
             <div class="project-body">
               <p class="project-meta">Fall 2026 · Team Lead &amp; Web Builder</p>
@@ -161,6 +164,7 @@
                     <li>Does seeing a personal estimate change behavior?</li>
                   </ul>
                   <p>The plan: build the calculator, collect anonymous responses and pledges on campus, present to student clubs, and use the combined data in a final presentation.</p>
+                  <p><strong>Results so far:</strong> as of December 3, 2026, <strong>45 students</strong> had used the calculator and <strong>39</strong> made a pledge to change one habit.</p>
                   <p>The site is plain HTML, CSS and JavaScript with no framework, works in English and Spanish, and collects anonymous responses with Netlify Forms.</p>
                 </div>
               </details>
@@ -260,7 +264,7 @@
           <!-- TED talk -->
           <article class="project-card reveal tilt">
             <div class="project-media">
-              <img src="assets/img/ted-talk.jpg" width="1400" height="875" alt="Richard in a dark blazer in front of a wall with an upward arrow, beside the word &quot;Communicate&quot;" loading="lazy">
+              <img src="assets/img/ted-talk-v2.jpg" width="1400" height="875" alt="Richard speaking into a microphone at a campus event, beside the word &quot;Communicate&quot;" loading="lazy">
             </div>
             <div class="project-body">
               <p class="project-meta">Spring 2026 · Talk</p>
@@ -332,18 +336,22 @@
           </dl>
 
           <div class="lead-cols">
-            <ul class="lead-list">
-              <li>I secured 14 sponsors and 5 community partners with INIT National, bringing in $9,000 in cash and $40,000+ in in-kind support.</li>
-              <li>I taught a live 60-minute workshop at the event, <strong>"Claude: From Zero to Shipped."</strong></li>
-              <li>I judged 11 team projects for the Best Use of Prune sponsor prize, scoring how fully each team used Prune's features.</li>
-              <li>I ran a participant recruiting email campaign to about 1,700 computer science faculty and staff at about 70 universities.</li>
-              <li>I built a Python toolkit with Claude Code that tested 200 developer and AI sites on campus Wi-Fi so IT could unblock them.</li>
-            </ul>
+            <div class="lead-main">
+              <ul class="lead-list">
+                <li>I secured 14 sponsors and 5 community partners with INIT National, bringing in $9,000 in cash and $40,000+ in in-kind support.</li>
+                <li>I taught a live 60-minute workshop at the event, <strong>"Claude: From Zero to Shipped."</strong></li>
+                <li>I judged 11 team projects for the Best Use of Prune sponsor prize, scoring how fully each team used Prune's features.</li>
+                <li>I ran a participant recruiting email campaign to about 1,700 computer science faculty and staff at about 70 universities.</li>
+                <li>I built a Python toolkit with Claude Code that tested 200 developer and AI sites on campus Wi-Fi so IT could unblock them.</li>
+              </ul>
+              <div class="gallery">
+                <img src="assets/img/sharkbyte-group.jpg" width="1200" height="800" alt="Group photo of SharkByte 2026 hackers and organizers in front of the SharkByte Hackathon sign" loading="lazy">
+                <img src="assets/img/sharkbyte-welcome.jpg" width="1200" height="800" alt="Hackers and organizers gathered at the SharkByte 2026 welcome ceremony" loading="lazy">
+              </div>
+            </div>
             <div class="gallery">
               <img class="g-wide" src="assets/img/sharkbyte-richard.jpg" width="1400" height="875" alt="Richard, wearing his SharkByte lanyard, smiling and shaking hands with a guest at SharkByte 2026" loading="lazy">
               <img class="g-wide g-natural" src="assets/img/sharkbyte-workshop.jpg" width="1600" height="870" alt="Richard teaching his &quot;Claude: From Zero to Shipped&quot; workshop to a classroom of students at SharkByte 2026" loading="lazy">
-              <img src="assets/img/sharkbyte-group.jpg" width="1200" height="800" alt="Group photo of SharkByte 2026 hackers and organizers in front of the SharkByte Hackathon sign" loading="lazy">
-              <img src="assets/img/sharkbyte-welcome.jpg" width="1200" height="800" alt="Hackers and organizers gathered at the SharkByte 2026 welcome ceremony" loading="lazy">
             </div>
           </div>
 
@@ -374,14 +382,20 @@
             <img class="card-photo" src="assets/img/book-fair.jpg" width="1200" height="750" alt="Richard with fellow volunteers in matching shirts at the Miami Book Fair" loading="lazy">
             <p class="lead-date">Fall 2025 – Fall 2026</p>
             <h3>175+ verified service hours</h3>
-            <ul class="hours" aria-label="Service hours by activity">
-              <li><span>INIT &amp; SharkByte 2026</span><b>140</b></li>
-              <li><span>Honors College events &amp; Scholar Luncheon</span><b>10.5</b></li>
-              <li><span>Energiae presentations</span><b>10</b></li>
-              <li><span>Miami Book Fair</span><b>10</b></li>
-              <li><span>SharkByte fundraiser</span><b>4</b></li>
-            </ul>
-            <p class="small">I also did nonpartisan voter outreach with Engage Florida and Get Out the Vote (Fall 2025).</p>
+            <p>Volunteering with INIT, SharkByte, The Honors College, Energiae, and the Miami Book Fair.</p>
+            <details class="project-more hours-more">
+              <summary>See breakdown</summary>
+              <div class="hours-panel">
+                <ul class="hours" aria-label="Service hours by activity">
+                  <li><span>INIT &amp; SharkByte 2026</span><b>140</b></li>
+                  <li><span>Honors College events &amp; Scholar Luncheon</span><b>10.5</b></li>
+                  <li><span>Energiae presentations</span><b>10</b></li>
+                  <li><span>Miami Book Fair</span><b>10</b></li>
+                  <li><span>SharkByte fundraiser</span><b>4</b></li>
+                </ul>
+                <p class="small">I also did nonpartisan voter outreach with Engage Florida and Get Out the Vote (Fall 2025).</p>
+              </div>
+            </details>
           </article>
         </div>
       </div>
