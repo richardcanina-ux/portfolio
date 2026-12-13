@@ -17,7 +17,8 @@ portfolio-site/
     └── assets/
         ├── css/style.css
         ├── js/theme-init.js · js/main.js
-        └── img/          16 web-sized photos and screenshots (JPG); headshot.png and placeholder SVGs are unused (see TODO.md)
+        ├── img/          18 web-sized photos and screenshots (JPG)
+        └── Richard-Canina-Miranda-Resume.pdf   (the "Download resume" buttons)
 ```
 
 ## Preview locally

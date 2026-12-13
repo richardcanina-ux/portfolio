@@ -463,9 +463,9 @@ html:not(.js) .theme-toggle, html:not(.js) .menu-toggle { display: none !importa
   content: ""; position: absolute; left: 50%; top: 50%; width: min(900px, 120vw); aspect-ratio: 1; transform: translate(-50%, -50%);
   background: radial-gradient(circle, var(--glow), transparent 60%); z-index: -1; pointer-events: none;
 }
-.contact-inner { max-width: 56rem; }
+.contact-inner { max-width: 64rem; }
 .contact-inner > h2, .contact-lead { max-width: 46rem; margin-inline: auto; }
-.contact-actions { max-width: 56rem; margin-inline: auto; }
+.contact-actions { max-width: 64rem; margin-inline: auto; }
 .contact .kicker { justify-content: center; }
 .contact h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); letter-spacing: -.025em; margin-bottom: 1.25rem; }
 .contact-lead { color: var(--text-2); font-size: 1.15rem; margin-bottom: 2rem; }
