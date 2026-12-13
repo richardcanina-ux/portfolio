@@ -1,0 +1,4 @@
+# Netlify config: publish ONLY the site/ folder (keeps INVENTORY.md / TODO.md private).
+[build]
+  publish = "site"
+  command = ""

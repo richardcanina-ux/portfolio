@@ -1,0 +1,41 @@
+# Richard Canina Miranda: Portfolio
+
+A static, single-page portfolio with dark and light themes. It's plain HTML, CSS and JavaScript, with **no build step and no npm packages**.
+
+```
+portfolio-site/
+├── README.md        ← this file
+├── INVENTORY.md     ← private (source-file inventory), never deployed
+├── TODO.md          ← private (gaps to fill), never deployed
+├── netlify.toml     ← tells Netlify to publish only site/
+├── .gitignore       ← keeps INVENTORY.md and TODO.md out of git
+└── site/            ← the website; this is the only folder that gets published
+    ├── index.html
+    ├── 404.html
+    ├── _headers           (security headers for Netlify and Cloudflare Pages)
+    ├── favicon.svg · site.webmanifest · robots.txt
+    └── assets/
+        ├── css/style.css
+        ├── js/theme-init.js · js/main.js
+        └── img/          16 web-sized photos and screenshots (JPG); headshot.png and placeholder SVGs are unused (see TODO.md)
+```
+
+## Preview locally
+- **Quickest:** double-click `site/index.html`. Everything works from the file system.
+- **Closest to the real hosting** (also shows the 404 page): run a local server from the `site/` folder:
+  ```powershell
+  cd "Digital Porfolio\portfolio-site\site"; python -m http.server 8080
+  ```
+  Then open http://localhost:8080.
+
+## Deploy (recommended: GitHub → Netlify, the same setup as Energiae)
+1. Create a new **private or public** GitHub repo (for example `portfolio`).
+2. In `portfolio-site/`, run `git init`, `git add .`, `git commit -m "Portfolio v1"`, then add the remote and push. `.gitignore` keeps `INVENTORY.md` and `TODO.md` out of the repo.
+3. Netlify → **Add new project → Import an existing project → GitHub** → pick the repo.
+4. Leave the build command empty. The publish directory is read from `netlify.toml` (`site`). Click **Deploy**.
+5. **Project configuration → Change project name** → `richardcanina`, so the address is `richardcanina.netlify.app`. The share preview tags already point there. If you use a different name, update the URLs in `site/index.html` (search for `netlify.app`) and the share image.
+
+Every later `git push` redeploys the site automatically.
+
+### Alternative: Cloudflare Pages
+Cloudflare → **Workers & Pages → Create application → Pages → Import an existing Git repository** → pick the repo → Framework preset **None**, build command empty, **Build output directory `site`** → Deploy. The `_headers` file works there too.
