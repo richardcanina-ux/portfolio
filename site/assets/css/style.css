@@ -515,7 +515,7 @@ html:not(.js) .theme-toggle, html:not(.js) .menu-toggle { display: none !importa
   .nav-links a { padding: .8rem 1rem; font-size: 1rem; }
   .nav-links a.nav-cta { margin: .5rem 0 0; text-align: center; }
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-portrait { order: -1; width: min(70%, 300px); justify-self: start; }
+  .hero-portrait { order: -1; width: min(70%, 300px); justify-self: center; }
   .stat-strip { grid-template-columns: repeat(2, 1fr); }
   .stat-strip > div:nth-child(3) { border-left: 0; padding-left: 0; }
   .stat-strip > div:nth-child(n+3) { border-top: 1px solid var(--line); }
