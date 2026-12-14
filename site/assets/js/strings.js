@@ -138,6 +138,7 @@ window.I18N = {
     "init.photo.alt": "Richard con la junta directiva de INIT frente a un fondo de Miami Dade College North Campus",
     "sb.title": "Hackathon SharkByte 2026",
     "sb.org": "Organizador, líder de Patrocinios y Relaciones con la Industria, y juez · MDC North Campus",
+    "sb.link": "Visitar el sitio web de SharkByte <span aria-hidden=\"true\">↗</span>",
     "sb.date": "ene. – nov. 2026",
     "sb.s.hours": "horas de hackathon, del 6 al 8 de nov. de 2026",
     "sb.s.attendees": "participantes",

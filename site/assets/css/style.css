@@ -187,7 +187,7 @@ html.i18n-pending body { visibility: hidden; }
 .btn-lg { padding: .95rem 1.45rem; font-size: 1rem; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; overflow: hidden; padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem); isolation: isolate; }
+.hero { position: relative; overflow: hidden; padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(1rem, 4.2vw, 3.75rem); isolation: isolate; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
   background:
@@ -253,7 +253,7 @@ html.i18n-pending body { visibility: hidden; }
 .stat-strip dt { font-size: .85rem; color: var(--muted); }
 
 /* ---------- Sections ---------- */
-.section { padding: clamp(4.5rem, 10vw, 8rem) 0; position: relative; }
+.section { padding: clamp(3.5rem, 7vw, 3.75rem) 0; position: relative; }
 .section + .section { border-top: 1px solid var(--line); }
 .section-head { margin-bottom: clamp(2rem, 5vw, 3.5rem); max-width: 46rem; }
 .kicker { display: flex; align-items: center; gap: .75rem; }
@@ -343,6 +343,8 @@ html.i18n-pending body { visibility: hidden; }
 .lead-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; margin-bottom: 1.75rem; }
 .lead-head h3 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: .5rem; }
 .lead-org { color: var(--muted); font-size: .95rem; margin: 0; }
+.lead-site { margin: .65rem 0 0; }
+.lead-site .project-link { padding-top: 0; }
 .lead-date {
   flex: none; font: 500 .78rem var(--font-mono); letter-spacing: .05em; color: var(--text-2);
   padding: .4rem .75rem; border: 1px solid var(--line); border-radius: 999px; margin: 0; white-space: nowrap;
