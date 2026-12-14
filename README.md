@@ -16,7 +16,7 @@ portfolio-site/
     ├── favicon.svg · favicon.ico · apple-touch-icon.png · site.webmanifest · robots.txt
     └── assets/
         ├── css/style.css
-        ├── js/theme-init.js · js/main.js
+        ├── js/theme-init.js · js/main.js · js/strings.js   (strings.js = the Spanish text for the ES/EN button)
         ├── img/          18 web-sized photos and screenshots (JPG)
         └── Richard-Canina-Miranda-Resume.pdf   (the "Download resume" buttons)
 ```
@@ -40,3 +40,8 @@ Every later `git push` redeploys the site automatically.
 
 ### Alternative: Cloudflare Pages
 Cloudflare → **Workers & Pages → Create application → Pages → Import an existing Git repository** → pick the repo → Framework preset **None**, build command empty, **Build output directory `site`** → Deploy. The `_headers` file works there too.
+
+## Spanish version (ES/EN button)
+- English lives in `site/index.html`. Every translatable element has a `data-i18n` key, and its Spanish is in `site/assets/js/strings.js` under the same key.
+- **To change wording, edit both:** the English in `index.html` and the Spanish in `strings.js`.
+- The site opens in Spanish for visitors whose device language is Spanish, or with a link like `https://richardcanina.netlify.app/?lang=es`. It remembers each visitor's last choice.

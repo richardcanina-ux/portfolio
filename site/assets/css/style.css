@@ -6,6 +6,7 @@
 /* ---------- Tokens ---------- */
 :root {
   --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-card: "Barlow Semi Condensed", "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; /* project titles only (Energiae-style) */
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
 
@@ -142,7 +143,7 @@ em { font-style: italic; }
 .brand-name { font-size: .98rem; }
 .nav-links { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
 .nav-links a {
-  display: block; padding: .45rem .75rem; border-radius: 999px;
+  display: block; padding: .45rem .75rem; border-radius: 999px; white-space: nowrap;
   color: var(--text-2); text-decoration: none; font-size: .93rem; font-weight: 500;
   transition: color .2s, background-color .2s;
 }
@@ -152,15 +153,20 @@ em { font-style: italic; }
 .nav-actions { display: flex; align-items: center; gap: .4rem; }
 
 .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.theme-toggle, .menu-toggle {
+.lang-toggle, .theme-toggle, .menu-toggle {
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
   border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
   transition: border-color .2s, transform .2s;
 }
-.theme-toggle:hover, .menu-toggle:hover { border-color: var(--line-strong); }
+.lang-toggle:hover, .theme-toggle:hover, .menu-toggle:hover { border-color: var(--line-strong); }
 .theme-toggle:active { transform: scale(.94); }
 [data-theme="dark"] .icon-moon, [data-theme="light"] .icon-sun { display: none; }
-html:not(.js) .theme-toggle, html:not(.js) .menu-toggle { display: none !important; } /* no JS: hide controls that need it */
+html:not(.js) .lang-toggle, html:not(.js) .theme-toggle, html:not(.js) .menu-toggle { display: none !important; } /* no JS: hide controls that need it */
+.lang-toggle { font: 600 .74rem/1 var(--font-mono); letter-spacing: .06em; }
+.lang-toggle:active { transform: scale(.94); }
+.lang-toggle[hidden] { display: none; }
+/* Spanish visitors: hidden for the instant before main.js swaps in the Spanish text (theme-init.js has a failsafe) */
+html.i18n-pending body { visibility: hidden; }
 .menu-toggle { display: none; gap: 5px; align-content: center; }
 .menu-toggle span { display: block; width: 18px; height: 1.6px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease); }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.3px) rotate(45deg); }
@@ -276,7 +282,7 @@ html:not(.js) .theme-toggle, html:not(.js) .menu-toggle { display: none !importa
 .facts .muted { font-size: .9rem; }
 
 /* ---------- Projects ---------- */
-.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: start; } /* each card is as tall as its own content */
 .project-card {
   display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); overflow: hidden;
@@ -295,7 +301,7 @@ html:not(.js) .theme-toggle, html:not(.js) .menu-toggle { display: none !importa
 .project-body { display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.5rem; flex: 1; }
 .project-body > p { color: var(--text-2); font-size: .98rem; }
 .project-body > p.project-meta { font: 500 .75rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
-.project-body h3 { margin-bottom: .75rem; }
+.project-body h3 { margin-bottom: .75rem; font-family: var(--font-card); font-weight: 600; font-size: 1.45rem; letter-spacing: 0; line-height: 1.08; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 0; }
 .tags li {
   font: 500 .74rem/1 var(--font-mono); padding: .42rem .6rem; border-radius: 7px;
@@ -493,6 +499,13 @@ html:not(.js) .theme-toggle, html:not(.js) .menu-toggle { display: none !importa
 .notfound p { color: var(--text-2); margin-bottom: 2rem; }
 
 /* ---------- Responsive ---------- */
+/* Mid-size screens: the header has the most to fit here (Spanish labels are longer), so drop the
+   name next to the RC mark and tighten the links until the menu button takes over at 900px. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .brand-name { display: none; }
+  .nav { gap: 1rem; }
+  .nav-links a { padding: .45rem .55rem; font-size: .9rem; }
+}
 @media (max-width: 1080px) {
   .project-grid { grid-template-columns: repeat(2, 1fr); }
   .project-card.featured { grid-column: span 2; }
@@ -557,7 +570,7 @@ html:not(.js) .theme-toggle, html:not(.js) .menu-toggle { display: none !importa
 
 /* ---------- Print ---------- */
 @media print {
-  .site-header, .progress, .hero-glow, .theme-toggle, .menu-toggle, .project-media, .gallery, .copy-btn { display: none !important; }
+  .site-header, .progress, .hero-glow, .lang-toggle, .theme-toggle, .menu-toggle, .project-media, .gallery, .copy-btn { display: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   body { background: #fff; color: #000; }
   .section { padding: 1.5rem 0; }

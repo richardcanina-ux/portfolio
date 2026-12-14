@@ -1,5 +1,6 @@
 # Private planning docs: they name private source files. Keep them out of the public repo.
 INVENTORY.md
 TODO.md
+TRANSLATION-REVIEW.md
 .DS_Store
 Thumbs.db
