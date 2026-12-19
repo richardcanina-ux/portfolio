@@ -208,6 +208,15 @@
     document.querySelectorAll('.hours').forEach(function (h) { h.classList.add('in'); });
   }
 
+  /* ---------- Phone bottom blur: fade it out once the footer is in view ---------- */
+  var footerEl = document.querySelector('.site-footer');
+  var mainEl = document.querySelector('main');
+  if (footerEl && mainEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      mainEl.classList.toggle('at-end', entries[entries.length - 1].isIntersecting);
+    }).observe(footerEl);
+  }
+
   /* ---------- Active section in nav ---------- */
   var navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
   var sections = Array.prototype.map.call(navAnchors, function (a) {

@@ -436,6 +436,8 @@ html.i18n-pending body { visibility: hidden; }
 .js .hours-more:not([open]) .hours li::after { background-size: 0 100%, auto; } /* bars fill each time the breakdown opens */
 
 /* ---------- Timeline ---------- */
+.tl-group + .tl-group { margin-top: clamp(3rem, 6vw, 4rem); }
+.tl-heading { margin-bottom: 1.75rem; font-size: 1.6rem; }
 .timeline { position: relative; max-width: 54rem; }
 .timeline::before { content: ""; position: absolute; left: 11rem; top: .5rem; bottom: .5rem; width: 1px; background: var(--line-strong); }
 .timeline li { display: grid; grid-template-columns: 11rem 1fr; gap: 0 2.5rem; padding-bottom: 2.75rem; position: relative; }
@@ -559,6 +561,20 @@ html.i18n-pending body { visibility: hidden; }
   .portrait-tag { left: 8px; }
   .hero-portrait::before { inset: 14px -14px -14px 14px; }
   .contact-actions .btn { width: 100%; }
+}
+
+/* ---------- Phones: gradual blur at the bottom edge, so content eases in while scrolling ----------
+   Four stacked layers, each stronger and lower than the last: light blur at the top, heavy at the bottom. */
+.bottom-blur { display: none; }
+@media screen and (max-width: 640px) {
+  .bottom-blur { display: block; position: sticky; bottom: 0; z-index: 40; height: 120px; margin-top: -120px; pointer-events: none; }
+  .bottom-blur span, .bottom-blur::after { position: absolute; inset: 0; transition: opacity .35s var(--ease); }
+  .bottom-blur span:nth-child(1) { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); -webkit-mask-image: linear-gradient(to top, #000 70%, transparent); mask-image: linear-gradient(to top, #000 70%, transparent); }
+  .bottom-blur span:nth-child(2) { -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 75%); mask-image: linear-gradient(to top, #000 45%, transparent 75%); }
+  .bottom-blur span:nth-child(3) { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(to top, #000 22%, transparent 52%); mask-image: linear-gradient(to top, #000 22%, transparent 52%); }
+  .bottom-blur span:nth-child(4) { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(to top, #000 5%, transparent 30%); mask-image: linear-gradient(to top, #000 5%, transparent 30%); }
+  .bottom-blur::after { content: ""; background: linear-gradient(to top, color-mix(in srgb, var(--bg) 70%, transparent), transparent); }
+  main.at-end .bottom-blur span, main.at-end .bottom-blur::after { opacity: 0; } /* footer in view: keep the last buttons clear */
 }
 
 /* ---------- Motion preferences ---------- */
