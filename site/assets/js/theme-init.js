@@ -7,6 +7,11 @@
   d.setAttribute('data-theme', theme);
   d.classList.add('js');
 
+  // iPhone: browsers built into apps (the Google app, for one) cut the phone bottom blur off above the home bar,
+  // leaving a sharp strip. Keep the blur in Safari ("Version/") and Chrome ("CriOS/"), where it draws correctly.
+  var ua = navigator.userAgent;
+  if (/iPhone|iPod/.test(ua) && !/(Version|CriOS)\//.test(ua)) d.classList.add('no-bottom-blur');
+
   // Language, same order as Energiae: a ?lang=es / ?lang=en link, then the saved choice, then the device language.
   var lang = null;
   try {
