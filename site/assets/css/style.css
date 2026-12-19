@@ -564,16 +564,17 @@ html.i18n-pending body { visibility: hidden; }
 }
 
 /* ---------- Phones: gradual blur at the bottom edge, so content eases in while scrolling ----------
-   Four stacked layers, each stronger and lower than the last: light blur at the top, heavy at the bottom. */
+   Four stacked layers, each stronger and lower than the last: light blur at the top, heavy at the bottom.
+   The layers run 80px past the box, because iPhones also show the page behind the home bar, below "bottom: 0". */
 .bottom-blur { display: none; }
 @media screen and (max-width: 640px) {
   .bottom-blur { display: block; position: sticky; bottom: 0; z-index: 40; height: 120px; margin-top: -120px; pointer-events: none; }
-  .bottom-blur span, .bottom-blur::after { position: absolute; inset: 0; transition: opacity .35s var(--ease); }
-  .bottom-blur span:nth-child(1) { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); -webkit-mask-image: linear-gradient(to top, #000 70%, transparent); mask-image: linear-gradient(to top, #000 70%, transparent); }
-  .bottom-blur span:nth-child(2) { -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 75%); mask-image: linear-gradient(to top, #000 45%, transparent 75%); }
-  .bottom-blur span:nth-child(3) { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(to top, #000 22%, transparent 52%); mask-image: linear-gradient(to top, #000 22%, transparent 52%); }
-  .bottom-blur span:nth-child(4) { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(to top, #000 5%, transparent 30%); mask-image: linear-gradient(to top, #000 5%, transparent 30%); }
-  .bottom-blur::after { content: ""; background: linear-gradient(to top, color-mix(in srgb, var(--bg) 70%, transparent), transparent); }
+  .bottom-blur span, .bottom-blur::after { position: absolute; inset: 0 0 -80px; transition: opacity .35s var(--ease); }
+  .bottom-blur span:nth-child(1) { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); -webkit-mask-image: linear-gradient(to top, #000 164px, transparent); mask-image: linear-gradient(to top, #000 164px, transparent); }
+  .bottom-blur span:nth-child(2) { -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); -webkit-mask-image: linear-gradient(to top, #000 134px, transparent 170px); mask-image: linear-gradient(to top, #000 134px, transparent 170px); }
+  .bottom-blur span:nth-child(3) { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(to top, #000 106px, transparent 142px); mask-image: linear-gradient(to top, #000 106px, transparent 142px); }
+  .bottom-blur span:nth-child(4) { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(to top, #000 86px, transparent 116px); mask-image: linear-gradient(to top, #000 86px, transparent 116px); }
+  .bottom-blur::after { content: ""; background: linear-gradient(to top, color-mix(in srgb, var(--bg) 70%, transparent) 80px, transparent); }
   main.at-end .bottom-blur span, main.at-end .bottom-blur::after { opacity: 0; } /* footer in view: keep the last buttons clear */
 }
 
