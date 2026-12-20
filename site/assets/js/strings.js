@@ -85,7 +85,7 @@ window.I18N = {
     "tag.storytelling": "Narrativa",
     "energiae.alt.desktop": "Página de inicio de Energiae en una pantalla de escritorio, con la pregunta \"What does your screen time cost the grid?\" y un botón para calcular tu huella digital",
     "energiae.alt.mobile": "La misma página de inicio de Energiae en un teléfono",
-    "energiae.meta": "Otoño 2026 · Líder del equipo y desarrollador web",
+    "energiae.meta": "Otoño 2026 – Presente · Líder del equipo y desarrollador web",
     "energiae.title": "Energiae: calculadora de energía digital",
     "energiae.summary": "Dirijo un equipo de 3 personas que investiga el costo energético oculto de los hábitos digitales de los estudiantes. Con Claude Code, creé una calculadora web que estima el consumo anual de energía digital de un estudiante y sugiere cambios de hábito sencillos.",
     "energiae.d1": "Creado para el Honors Leadership Seminar 3 (tema: Energy Problem and Solutions). El proyecto se llama <em>The Hidden Energy Cost of the Digital World</em> (el costo energético oculto del mundo digital). Nuestras preguntas de investigación:",
