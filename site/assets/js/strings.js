@@ -135,7 +135,7 @@ window.I18N = {
     "init.b5": "Conseguí una reunión con la Dirección de Innovación y Tecnología de la Ciudad de Coral Gables. Luego, la ciudad se convirtió en socia comunitaria de SharkByte.",
     "init.quote": "«En el patrocinio, lo que importa no es el nombre de la universidad en tu firma de correo, sino el problema que resuelves y lo claro que puedes explicarlo».",
     "init.quote.cap": "Lo que aprendí liderando la búsqueda de patrocinadores",
-    "init.photo.alt": "Richard con la junta directiva de INIT frente a un fondo de Miami Dade College North Campus",
+    "init.photo.alt": "Richard con el equipo de INIT en la ceremonia de bienvenida de SharkByte 2026, frente a carteles de Miami Dade College North Campus",
     "sb.title": "Hackathon SharkByte 2026",
     "sb.org": "Organizador, líder de Patrocinios y Relaciones con la Industria, y juez · MDC North Campus",
     "sb.link": "Visitar el sitio web de SharkByte <span aria-hidden=\"true\">↗</span>",
